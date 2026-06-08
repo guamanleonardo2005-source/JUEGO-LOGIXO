@@ -1,0 +1,1840 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expedición Lógica Mundial</title>
+    <!-- Tailwind CSS para el diseño premium -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Fuentes elegantes de Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;900&family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+        .serif-title {
+            font-family: 'Cinzel', serif;
+        }
+        /* Transición de mapas y vistas */
+        .page-fade {
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Estilo de vidrio templado */
+        .glass {
+            background: rgba(15, 23, 42, 0.75);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        /* Botones de alta fidelidad */
+        .btn-premium {
+            background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+            box-shadow: 0 4px 15px rgba(217, 119, 6, 0.3);
+            transition: all 0.2s ease-in-out;
+        }
+        .btn-premium:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(217, 119, 6, 0.5);
+        }
+        .btn-premium:active {
+            transform: translateY(1px);
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen overflow-x-hidden flex flex-col justify-between">
+
+    <!-- CABECERA DEL JUEGO -->
+    <header class="glass sticky top-0 z-40 px-4 py-3 flex justify-between items-center shadow-lg border-b border-slate-800">
+        <div class="flex items-center gap-3">
+            <span class="text-2xl">🌍</span>
+            <div>
+                <h1 class="serif-title text-lg md:text-xl font-bold text-amber-500 tracking-wider">Expedición Lógica</h1>
+                <p class="text-xs text-slate-400">Viaje de Razonamiento Matemático</p>
+            </div>
+        </div>
+        
+        <!-- Puntuación y Pasaporte -->
+        <div class="flex items-center gap-4">
+            <div class="bg-slate-900/90 border border-amber-500/30 px-3 py-1.5 rounded-full flex items-center gap-2">
+                <span class="text-amber-400 text-sm font-semibold">★ Puntos:</span>
+                <span id="global-score" class="font-bold text-slate-100 text-sm">0</span>
+            </div>
+            <button onclick="showPassport()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 px-3 py-1.5 rounded-full text-xs font-semibold flex items-center gap-1 transition-all">
+                <span>📖 Pasaporte</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ÁREA PRINCIPAL DE CONTENIDO -->
+    <main class="flex-grow container mx-auto px-4 py-6 flex flex-col justify-center items-center">
+        
+        <!-- VISTA 1: MENÚ DE INICIO -->
+        <section id="view-menu" class="page-fade max-w-2xl w-full text-center py-8 px-6 glass rounded-2xl border border-amber-500/20 shadow-2xl">
+            <span class="text-6xl md:text-7xl mb-4 block animate-bounce">🧭</span>
+            <h2 class="serif-title text-3xl md:text-5xl font-black text-amber-400 tracking-wide mb-3">La Vuelta al Mundo</h2>
+            <p class="text-slate-300 text-sm md:text-base leading-relaxed mb-8 max-w-lg mx-auto">
+                Embárcate en un fascinante viaje intelectual. Resuelve misterios de álgebra, lógica, optimización y criptografía en 5 rincones mágicos del planeta para completar tu pasaporte y acceder al misterioso Templo de Inteligencia Artificial de Gemini.
+            </p>
+            
+            <div class="flex flex-col sm:flex-row gap-4 justify-center items-center">
+                <button onclick="startAdventure()" class="btn-premium px-8 py-3.5 rounded-xl font-bold tracking-wider text-sm w-full sm:w-auto">
+                    INICIAR EXPEDICIÓN
+                </button>
+                <button onclick="showInstructions()" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 px-6 py-3.5 rounded-xl text-sm font-semibold w-full sm:w-auto transition-all">
+                    ¿Cómo Jugar?
+                </button>
+            </div>
+        </section>
+
+        <!-- VISTA 2: MAPA DE VIAJE -->
+        <section id="view-map" class="page-fade w-full max-w-5xl hidden">
+            <div class="text-center mb-6">
+                <h2 class="serif-title text-2xl md:text-3xl font-bold text-amber-400">Selecciona tu Destino</h2>
+                <p class="text-xs md:text-sm text-slate-400">Completa cada país en orden para desbloquear el Templo de Gemini AI.</p>
+            </div>
+
+            <!-- Mapa / Tablero visual -->
+            <div class="relative w-full aspect-[16/9] min-h-[300px] md:min-h-[450px] bg-slate-900 border border-slate-800 rounded-3xl overflow-hidden p-4 shadow-inner flex flex-col justify-between">
+                <!-- Dibujo representativo del fondo (Líneas y rejilla de navegación global) -->
+                <div class="absolute inset-0 opacity-10 pointer-events-none" style="background-image: radial-gradient(#d97706 1px, transparent 1px); background-size: 24px 24px;"></div>
+                
+                <!-- SVG de mapa estilizado para ambientación de fondo -->
+                <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 1000 500" fill="none" stroke="currentColor">
+                    <path d="M 150,150 Q 250,100 350,180 T 550,120 T 750,220" stroke="#d97706" stroke-width="2" stroke-dasharray="5,5" />
+                    <path d="M 200,350 Q 400,420 600,330 T 900,380" stroke="#d97706" stroke-width="1.5" stroke-dasharray="5,5" />
+                    <!-- Línea cósmica al Templo de Gemini -->
+                    <path d="M 280,325 Q 380,200 480,80" stroke="#10b981" stroke-width="2" stroke-dasharray="3,3" />
+                    <!-- Siluetas aproximadas de continentes para dar inmersión -->
+                    <path d="M50 150 c 20 -40, 80 -30, 100 10 c 30 50, -10 100, -40 120 c -40 10, -70 -50, -60 -130 z" fill="rgba(255,255,255,0.05)" />
+                    <path d="M400 120 c 50 -60, 150 -40, 180 30 c 40 80, -20 160, -80 180 c -60 20, -110 -80, -100 -210 z" fill="rgba(255,255,255,0.05)" />
+                    <path d="M700 200 c 60 -40, 120 0, 140 60 c 20 60, -30 110, -80 120 c -60 10, -80 -70, -100 -140 z" fill="rgba(255,255,255,0.05)" />
+                </svg>
+
+                <!-- Pines de Destino Geográficos -->
+                <div class="relative w-full h-full" id="map-destinations">
+                    <!-- Los Pines se generan por JS de forma dinámica para controlar el bloqueo/desbloqueo -->
+                </div>
+
+                <!-- Leyenda del mapa -->
+                <div class="relative z-10 glass px-4 py-2 rounded-xl self-start text-xs border border-slate-800 flex flex-wrap gap-4 items-center">
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span> Desbloqueado / Activo</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span> Completado</span>
+                    <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-700"></span> Bloqueado</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- VISTA 3: INTERFAZ DEL JUEGO / ACERTIJOS -->
+        <section id="view-puzzle" class="page-fade w-full max-w-4xl hidden">
+            <!-- Barra superior del acertijo -->
+            <div class="flex justify-between items-center mb-4">
+                <button onclick="backToMap()" class="text-slate-400 hover:text-white flex items-center gap-2 text-sm transition-all bg-slate-900 border border-slate-800 px-3 py-1.5 rounded-xl">
+                    ← Volver al Mapa
+                </button>
+                <div id="puzzle-header-title" class="serif-title text-xl font-bold text-amber-400"></div>
+                <button onclick="openHelpModal()" class="text-amber-400 hover:text-amber-300 text-sm flex items-center gap-1 transition-all bg-amber-950/40 border border-amber-900/30 px-3 py-1.5 rounded-xl">
+                    💡 Pistas
+                </button>
+            </div>
+
+            <!-- Panel de Contenido Principal del Acertijo -->
+            <div class="glass border border-slate-800 rounded-2xl p-6 min-h-[400px] flex flex-col justify-between" id="puzzle-workspace">
+                <!-- Se inyecta dinámicamente según el país activo -->
+            </div>
+        </section>
+
+        <!-- VISTA 4: PASAPORTE -->
+        <section id="view-passport" class="page-fade max-w-2xl w-full text-center py-8 px-6 glass rounded-2xl border border-amber-500/20 shadow-2xl hidden">
+            <h2 class="serif-title text-3xl font-black text-amber-400 tracking-wide mb-1">Tu Pasaporte Oficial</h2>
+            <p class="text-slate-400 text-xs mb-6">Colecciona los sellos de todos los continentes demostrando tu destreza lógica.</p>
+            
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-4 mb-8" id="passport-stamps-container">
+                <!-- Se inyectan dinámicamente los sellos de los países -->
+            </div>
+
+            <button onclick="backToMap()" class="btn-premium px-8 py-3 rounded-xl font-bold tracking-wider text-xs">
+                VOLVER AL MAPA
+            </button>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="text-center py-4 text-xs text-slate-500 border-t border-slate-900 glass mt-8">
+        <p>© 2026 Expedición Lógica Mundial • Desarrollado con dedicación matemática</p>
+    </footer>
+
+    <!-- MODAL DE PISTAS / INSTRUCCIONES -->
+    <div id="modal-help" class="fixed inset-0 bg-slate-950/80 backdrop-blur-sm z-50 flex justify-center items-center p-4 hidden">
+        <div class="glass max-w-md w-full rounded-2xl border border-amber-500/30 p-6 shadow-2xl page-fade">
+            <div class="flex justify-between items-start mb-4">
+                <h3 class="serif-title text-xl font-bold text-amber-400 flex items-center gap-2">
+                    <span>💡</span> Guía de Viaje
+                </h3>
+                <button onclick="closeHelpModal()" class="text-slate-400 hover:text-white text-lg">✕</button>
+            </div>
+            <div class="text-slate-300 text-sm leading-relaxed space-y-3 mb-6" id="modal-help-content">
+                <!-- Contenido dinámico según el puzzle -->
+            </div>
+            <button onclick="closeHelpModal()" class="w-full bg-slate-800 hover:bg-slate-700 py-2.5 rounded-xl text-xs font-semibold tracking-wider transition-all">
+                ENTENDIDO, VOLVER A INTENTAR
+            </button>
+        </div>
+    </div>
+
+    <!-- MODAL DE FEEDBACK (CORRECTO / INCORRECTO) -->
+    <div id="modal-feedback" class="fixed inset-0 bg-slate-950/90 backdrop-blur-md z-50 flex justify-center items-center p-4 hidden">
+        <div class="max-w-md w-full rounded-2xl p-8 text-center border shadow-2xl page-fade" id="feedback-card">
+            <span id="feedback-icon" class="text-7xl mb-4 block"></span>
+            <h3 id="feedback-title" class="serif-title text-2xl font-bold mb-3"></h3>
+            <p id="feedback-message" class="text-slate-300 text-sm mb-6 leading-relaxed bg-slate-950/40 p-4 rounded-xl border border-slate-800/40 max-h-[220px] overflow-y-auto"></p>
+            <div id="feedback-action-container">
+                <!-- Botón dinámico (Continuar o reintentar) -->
+            </div>
+        </div>
+    </div>
+
+    <!-- AUDIO SINTETIZADOR NATIVO (API WEB AUDIO) -->
+    <script>
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+
+        function playSound(type) {
+            if (audioCtx.state === 'suspended') {
+                audioCtx.resume();
+            }
+            try {
+                if (type === 'click') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.frequency.setValueAtTime(450, audioCtx.currentTime);
+                    gain.gain.setValueAtTime(0.08, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.08);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.08);
+                } else if (type === 'success') {
+                    const now = audioCtx.currentTime;
+                    const playNote = (freq, start, duration) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.frequency.setValueAtTime(freq, start);
+                        gain.gain.setValueAtTime(0.08, start);
+                        gain.gain.exponentialRampToValueAtTime(0.01, start + duration);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(start);
+                        osc.stop(start + duration);
+                    };
+                    playNote(523.25, now, 0.15); // Do
+                    playNote(659.25, now + 0.1, 0.15); // Mi
+                    playNote(783.99, now + 0.2, 0.15); // Sol
+                    playNote(1046.50, now + 0.3, 0.3); // Do octava
+                } else if (type === 'fail') {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = 'sawtooth';
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.frequency.setValueAtTime(150, audioCtx.currentTime);
+                    osc.frequency.linearRampToValueAtTime(80, audioCtx.currentTime + 0.35);
+                    gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+                    gain.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.35);
+                    osc.start();
+                    osc.stop(audioCtx.currentTime + 0.35);
+                } else if (type === 'victory') {
+                    const now = audioCtx.currentTime;
+                    const notes = [523.25, 587.33, 659.25, 698.46, 783.99, 880.00, 987.77, 1046.50];
+                    notes.forEach((freq, idx) => {
+                        const osc = audioCtx.createOscillator();
+                        const gain = audioCtx.createGain();
+                        osc.frequency.setValueAtTime(freq, now + idx * 0.08);
+                        gain.gain.setValueAtTime(0.08, now + idx * 0.08);
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.08 + 0.12);
+                        osc.connect(gain);
+                        gain.connect(audioCtx.destination);
+                        osc.start(now + idx * 0.08);
+                        osc.stop(now + idx * 0.08 + 0.12);
+                    });
+                }
+            } catch (e) {
+                console.warn("Audio Context bloqueado o no soportado por el navegador.");
+            }
+        }
+    </script>
+
+    <!-- LÓGICA Y ESTADOS DEL JUEGO -->
+    <script>
+        // CONFIGURACIÓN DE LOS PAÍSES / ACERTIJOS
+        const countries = [
+            {
+                id: 0,
+                name: "Egipto",
+                landmark: "Pirámides de Giza",
+                emoji: "🇪🇬",
+                x: 52, // Coordenadas de posición visual en el mapa (%)
+                y: 44,
+                points: 100,
+                completed: false,
+                clue: "Álgebra sagrada de los faraones. Utiliza un sistema de ecuaciones para deducir el peso de un símbolo sagrado.",
+                helpText: "Para descifrar el peso de la Pirámide, analiza la balanza 1: que equivale a 2 Escarabajos + 1 Ojo de Horus. La balanza 2 dice que 1 Pirámide + 1 Escarabajo equivalen a 5 Ojos de Horus. Conociendo el peso del Ojo de Horus, puedes sustituir una ecuación en la otra."
+            },
+            {
+                id: 1,
+                name: "Francia",
+                landmark: "Torre Eiffel",
+                emoji: "🇫🇷",
+                x: 44,
+                y: 30,
+                points: 150,
+                completed: false,
+                clue: "Un enigma policial clásico. Determina quién es el responsable del robo basándote únicamente en quién dice la verdad.",
+                helpText: "Solo una de las tres personas está diciendo la verdad. Evalúa los casos individualmente: si Pierre miente, ¿quién es culpable? Si Marie dice la verdad, ¿se contradice con los demás? Busca el escenario donde exista exactamente UN culpable y exactamente UNA verdad."
+            },
+            {
+                id: 2,
+                name: "India",
+                landmark: "Taj Mahal",
+                emoji: "🇮🇳",
+                x: 64,
+                y: 46,
+                points: 200,
+                completed: false,
+                clue: "Optimización y reglas estrictas en el Río Yamuna. Ayuda al lanchero a cruzar con su valiosa carga sin incidentes.",
+                helpText: "Las reglas son estrictas: El lanchero solo puede llevar un elemento en su bote a la vez. No dejes solos en ninguna orilla al tigre con la cabra (el tigre se la comerá), ni a la cabra con las flores de caléndula (la cabra se las comerá). La clave está en cruzar con la cabra, volver solo, llevar otro objeto y... ¡traer de vuelta a la cabra para que no se quede desatendida!"
+            },
+            {
+                id: 3,
+                name: "Japón",
+                landmark: "Santuario de Kioto",
+                emoji: "🇯🇵",
+                x: 80,
+                y: 38,
+                points: 250,
+                completed: false,
+                clue: "Armonía matemática oriental. Logra el equilibrio del cuadrado mágico clásico de Tokio.",
+                helpText: "En el clásico Cuadrado Mágico (de tamaño 3x3), debes posicionar los números de tal manera que cada fila, cada columna y ambas diagonales principales sumen exactamente 15. Los números permitidos van del 1 al 9, sin repetirse jamás."
+            },
+            {
+                id: 4,
+                name: "Perú",
+                landmark: "Machu Picchu",
+                emoji: "🇵🇪",
+                x: 28,
+                y: 65,
+                points: 300,
+                completed: false,
+                clue: "Criptografía andina. Descifra la secuencia de colores de los nudos incas (Khipus) usando deducción de pistas.",
+                helpText: "Es un juego de adivinación de código de 3 dígitos (del 1 al 6). Después de cada intento, los nudos amarillos te indicarán cuántos números están en la posición perfecta. Los nudos blancos te indicarán que el número existe en la clave secreta pero está en la posición incorrecta."
+            },
+            {
+                id: 5,
+                name: "✨ Oráculo",
+                landmark: "Templo de Gemini AI",
+                emoji: "✨",
+                x: 48,
+                y: 16,
+                points: 350,
+                completed: false,
+                clue: "Desafío infinito de acertijos lógicos y matemáticos creados dinámicamente según tu nivel y temática preferidos.",
+                helpText: "En esta isla celestial, el Oráculo de Gemini genera acertijos matemáticos y lógicos únicos en tiempo real. Configura tu dificultad y temática, y utiliza el chat interactivo para solicitar pistas si lo necesitas."
+            }
+        ];
+
+        // Estado Global de la partida
+        let score = 0;
+        let activeCountryIndex = null;
+
+        // Variables de la API de Gemini
+        let activeAIPuzzle = null;
+        let selectedAIOption = null;
+        let aiDifficulty = 'Medio';
+        let aiTheme = 'Templo de los Números';
+        let aiChatHistory = [];
+        
+        // Inicialización al cargar la ventana
+        window.onload = function() {
+            renderMap();
+        };
+
+        function startAdventure() {
+            playSound('click');
+            switchView('view-map');
+        }
+
+        function showInstructions() {
+            playSound('click');
+            document.getElementById('modal-help-content').innerHTML = `
+                <p class="font-semibold text-amber-400 mb-1">¡Bienvenido Aventurero!</p>
+                <p class="mb-3">Tu misión es viajar a través de los continentes resolviendo acertijos que pondrán a prueba tu razonamiento lógico y matemático.</p>
+                <p class="font-semibold text-amber-400 mb-1">Pasaporte y Sellos:</p>
+                <p class="mb-3">Cada vez que resuelves un puzzle de forma exitosa, ganas puntos de experiencia y recibes un sello exclusivo en tu pasaporte.</p>
+                <p class="font-semibold text-amber-400 mb-1">Portal Cósmico Inteligente:</p>
+                <p>Al completar el viaje clásico, desbloquearás la Isla de la Sabiduría. Allí podrás generar infinidad de acertijos diseñados por la Inteligencia Artificial de Gemini.</p>
+            `;
+            document.getElementById('modal-help').classList.remove('hidden');
+        }
+
+        function switchView(viewId) {
+            document.getElementById('view-menu').classList.add('hidden');
+            document.getElementById('view-map').classList.add('hidden');
+            document.getElementById('view-puzzle').classList.add('hidden');
+            document.getElementById('view-passport').classList.add('hidden');
+
+            document.getElementById(viewId).classList.remove('hidden');
+        }
+
+        function backToMap() {
+            playSound('click');
+            switchView('view-map');
+            renderMap();
+        }
+
+        function showPassport() {
+            playSound('click');
+            const container = document.getElementById('passport-stamps-container');
+            container.innerHTML = '';
+
+            countries.forEach(country => {
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-xl flex flex-col items-center justify-center border ${country.completed ? 'bg-amber-950/20 border-amber-500/40' : 'bg-slate-900/40 border-slate-800'}`;
+                
+                if (country.completed) {
+                    card.innerHTML = `
+                        <div class="w-16 h-16 rounded-full border-2 border-dashed border-amber-500 flex items-center justify-center text-3xl bg-slate-900 mb-2 relative animate-pulse">
+                            <span>${country.emoji}</span>
+                            <div class="absolute -bottom-1 -right-1 bg-amber-500 text-[10px] px-1 text-slate-950 rounded-full font-bold">OK</div>
+                        </div>
+                        <h4 class="font-bold text-amber-400 text-sm">${country.name}</h4>
+                        <p class="text-[10px] text-slate-400">${country.landmark}</p>
+                    `;
+                } else {
+                    card.innerHTML = `
+                        <div class="w-16 h-16 rounded-full border-2 border-dashed border-slate-700 flex items-center justify-center text-3xl bg-slate-950/40 mb-2 opacity-30">
+                            <span>🔒</span>
+                        </div>
+                        <h4 class="font-bold text-slate-500 text-sm">${country.name}</h4>
+                        <p class="text-[10px] text-slate-600">Por descubrir</p>
+                    `;
+                }
+                container.appendChild(card);
+            });
+
+            switchView('view-passport');
+        }
+
+        // GENERAR PINES DE MAPA
+        function renderMap() {
+            const container = document.getElementById('map-destinations');
+            container.innerHTML = '';
+
+            countries.forEach((country, index) => {
+                let isUnlocked = false;
+                if (index === 0 || countries[index - 1].completed) {
+                    isUnlocked = true;
+                }
+
+                const pin = document.createElement('div');
+                pin.style.left = `${country.x}%`;
+                pin.style.top = `${country.y}%`;
+                pin.className = "absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center z-20 group";
+                
+                let pinStyle = "";
+                let pinInteractive = "";
+
+                if (country.completed) {
+                    // Completado
+                    pinStyle = "bg-amber-500 hover:bg-amber-400 text-slate-950 border-white shadow-[0_0_10px_rgba(245,158,11,0.4)]";
+                    pinInteractive = `onclick="loadPuzzle(${index})"`;
+                } else if (isUnlocked) {
+                    // Desbloqueado para jugar
+                    if (index === 5) {
+                        pinStyle = "bg-teal-500 hover:bg-teal-400 text-slate-950 border-white shadow-[0_0_20px_rgba(20,184,166,0.8)] scale-110 animate-pulse";
+                    } else {
+                        pinStyle = "bg-emerald-500 hover:bg-emerald-400 text-slate-950 border-white shadow-[0_0_15px_rgba(16,185,129,0.6)] scale-110 animate-bounce";
+                    }
+                    pinInteractive = `onclick="loadPuzzle(${index})"`;
+                } else {
+                    // Bloqueado
+                    pinStyle = "bg-slate-800 text-slate-500 border-slate-700 cursor-not-allowed";
+                    pinInteractive = `onclick="notifyLocked()"`;
+                }
+
+                pin.innerHTML = `
+                    <button ${pinInteractive} class="w-10 h-10 rounded-full border-2 flex items-center justify-center text-lg transition-all transform hover:scale-125 font-bold ${pinStyle}">
+                        ${country.completed ? '✓' : country.emoji}
+                    </button>
+                    <!-- Tooltip elegante -->
+                    <div class="absolute bottom-11 scale-0 group-hover:scale-100 transition-all pointer-events-none bg-slate-900 border border-slate-700 text-white text-center py-1 px-3 rounded-lg text-xs whitespace-nowrap z-50 shadow-xl">
+                        <p class="font-bold text-amber-400">${country.name}</p>
+                        <p class="text-[10px] text-slate-300">${country.landmark}</p>
+                        <p class="text-[9px] text-amber-500/80 font-semibold mt-0.5">${country.completed ? '¡Completado!' : (isUnlocked ? '¡Disponible!' : 'Bloqueado')}</p>
+                    </div>
+                `;
+                container.appendChild(pin);
+            });
+        }
+
+        function notifyLocked() {
+            playSound('fail');
+            showFeedbackModal(
+                '🔒 Destino Restringido',
+                'Debes completar los países anteriores en la ruta aérea para poder desbloquear este asombroso destino.',
+                'error',
+                false
+            );
+        }
+
+        // CARGAR ACERTIJO ACTIVO
+        function loadPuzzle(index) {
+            playSound('click');
+            activeCountryIndex = index;
+            const country = countries[index];
+
+            document.getElementById('puzzle-header-title').innerText = `${country.emoji} ${country.landmark} (${country.name})`;
+            
+            // Renderizar la mesa de trabajo específica del país
+            const workspace = document.getElementById('puzzle-workspace');
+            workspace.innerHTML = '';
+
+            switch (index) {
+                case 0:
+                    initEgyptPuzzle(workspace);
+                    break;
+                case 1:
+                    initFrancePuzzle(workspace);
+                    break;
+                case 2:
+                    initIndiaPuzzle(workspace);
+                    break;
+                case 3:
+                    initJapanPuzzle(workspace);
+                    break;
+                case 4:
+                    initPeruPuzzle(workspace);
+                    break;
+                case 5:
+                    initAIOraclePuzzle(workspace);
+                    break;
+            }
+
+            switchView('view-puzzle');
+        }
+
+        // CONTROL DE MODALES DE PISTAS
+        function openHelpModal() {
+            playSound('click');
+            const country = countries[activeCountryIndex];
+            document.getElementById('modal-help-content').innerHTML = `
+                <p class="font-bold text-amber-400 mb-1">${country.landmark} - Pista de Explorador:</p>
+                <p class="text-xs leading-relaxed text-slate-300">${country.helpText}</p>
+            `;
+            document.getElementById('modal-help').classList.remove('hidden');
+        }
+
+        function closeHelpModal() {
+            playSound('click');
+            document.getElementById('modal-help').classList.add('hidden');
+        }
+
+        // MODAL DE FEEDBACK (ÉXITO / REINTENTO)
+        function showFeedbackModal(title, message, type = 'success', nextButton = true, retryAction = null) {
+            const card = document.getElementById('feedback-card');
+            const icon = document.getElementById('feedback-icon');
+            const titleEl = document.getElementById('feedback-title');
+            const msgEl = document.getElementById('feedback-message');
+            const actionContainer = document.getElementById('feedback-action-container');
+
+            if (type === 'success') {
+                playSound('success');
+                card.className = "max-w-md w-full rounded-2xl p-8 text-center border bg-slate-900 border-emerald-500/30 shadow-2xl shadow-emerald-950/20 page-fade";
+                icon.innerText = "🏆";
+                titleEl.className = "serif-title text-2xl font-bold mb-3 text-emerald-400";
+            } else {
+                playSound('fail');
+                card.className = "max-w-md w-full rounded-2xl p-8 text-center border bg-slate-900 border-rose-500/30 shadow-2xl shadow-rose-950/20 page-fade";
+                icon.innerText = "❌";
+                titleEl.className = "serif-title text-2xl font-bold mb-3 text-rose-400";
+            }
+
+            titleEl.innerText = title;
+            msgEl.innerText = message;
+            actionContainer.innerHTML = '';
+
+            if (nextButton) {
+                const btn = document.createElement('button');
+                btn.className = "w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-3 rounded-xl transition-all tracking-wider text-xs";
+                btn.innerText = "CONTINUAR EXPEDICIÓN";
+                btn.onclick = function() {
+                    document.getElementById('modal-feedback').classList.add('hidden');
+                    backToMap();
+                };
+                actionContainer.appendChild(btn);
+            } else {
+                const btn = document.createElement('button');
+                btn.className = "w-full bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold py-3 rounded-xl transition-all tracking-wider text-xs";
+                btn.innerText = "CERRAR";
+                btn.onclick = function() {
+                    document.getElementById('modal-feedback').classList.add('hidden');
+                    if (retryAction) retryAction();
+                };
+                actionContainer.appendChild(btn);
+            }
+
+            document.getElementById('modal-feedback').classList.remove('hidden');
+        }
+
+        // ACCIÓN DE COMPLETAR UN ACERTIJO
+        function completePuzzle(pointsAwarded) {
+            const country = countries[activeCountryIndex];
+            if (!country.completed) {
+                country.completed = true;
+                score += pointsAwarded;
+                document.getElementById('global-score').innerText = score;
+            }
+
+            // Validar si es la victoria absoluta del juego
+            const allDone = countries.every(c => c.completed);
+            if (allDone) {
+                playSound('victory');
+                setTimeout(() => {
+                    showFeedbackModal(
+                        "👑 ¡EXPEDICIÓN COMPLETADA!",
+                        "Increíble. Has viajado por todo el mundo, descifrando complejos enigmas de lógica e inteligencia matemática. ¡Eres un auténtico Maestro Lógico Mundial!",
+                        "success"
+                    );
+                }, 500);
+            } else {
+                showFeedbackModal(
+                    "¡Excelente Trabajo!",
+                    `Has superado con éxito el enigma de ${country.name}. ¡Sello de Pasaporte adquirido! (+${pointsAwarded} pts)`,
+                    "success"
+                );
+            }
+        }
+
+
+        /* ==========================================
+           1. DESAFÍO EGIPTO: LA BALANZA DE ANUBIS
+           ========================================== */
+        let egyptUserAnswer = 0;
+        function initEgyptPuzzle(container) {
+            egyptUserAnswer = 5; // default inicial
+            container.innerHTML = `
+                <div class="flex flex-col gap-6 h-full justify-between">
+                    <div>
+                        <h4 class="text-sm text-slate-400 uppercase tracking-widest font-semibold mb-2">Acertijo del Templo Sagrado</h4>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Los antiguos sacerdotes de Giza protegieron la cámara de oro bajo una cerradura gravitatoria. Lee las equivalencias grabadas en los muros de piedra de la balanza y deduce el peso exacto de <strong class="text-amber-400">1 Pirámide (🔺)</strong> sabiendo que <strong class="text-amber-400">1 Ojo de Horus (👁️) equivale a 5 kg</strong>.
+                        </p>
+                    </div>
+
+                    <!-- Gráfico de Balanzas -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-900/60 p-4 rounded-xl border border-slate-800">
+                        <!-- Balanza A -->
+                        <div class="flex flex-col items-center p-3 border-r border-slate-800/40">
+                            <span class="text-xs text-slate-400 mb-2 font-bold uppercase tracking-wider">Muro de Izquierda</span>
+                            <div class="flex items-center gap-4 text-sm font-semibold">
+                                <span class="bg-slate-950 p-2 rounded border border-slate-800 flex gap-1">🔺 🔺</span>
+                                <span class="text-amber-400 text-lg">=</span>
+                                <span class="bg-slate-950 p-2 rounded border border-slate-800 flex gap-1">🪲 + 👁️</span>
+                            </div>
+                            <p class="text-[10px] text-slate-500 mt-2">(Dos pirámides pesan igual a un escarabajo más un Ojo de Horus)</p>
+                        </div>
+                        
+                        <!-- Balanza B -->
+                        <div class="flex flex-col items-center p-3">
+                            <span class="text-xs text-slate-400 mb-2 font-bold uppercase tracking-wider">Muro de Derecha</span>
+                            <div class="flex items-center gap-4 text-sm font-semibold">
+                                <span class="bg-slate-950 p-2 rounded border border-slate-800 flex gap-1">🔺 + 🪲 🪲</span>
+                                <span class="text-amber-400 text-lg">=</span>
+                                <span class="bg-slate-950 p-2 rounded border border-slate-800 flex gap-1">👁️ 👁️ 👁️ 👁️ 👁️</span>
+                            </div>
+                            <p class="text-[10px] text-slate-500 mt-2">(Una pirámide más dos escarabajos pesan igual a 5 Ojos de Horus)</p>
+                        </div>
+                    </div>
+
+                    <!-- Entrada y Controles del Usuario -->
+                    <div class="flex flex-col items-center gap-4 mt-6">
+                        <div class="text-slate-300 font-medium text-sm">
+                            ¿Cuál es el peso de una <span class="text-amber-400">Pirámide (🔺)</span>?
+                        </div>
+                        
+                        <div class="flex items-center gap-4">
+                            <button onclick="changeEgyptValue(-1)" class="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 hover:bg-slate-700 font-bold text-lg transition-all flex items-center justify-center">-</button>
+                            <div class="w-20 text-center text-3xl font-black text-amber-400 border-b-2 border-amber-500/50 pb-1" id="egypt-val-display">5</div>
+                            <button onclick="changeEgyptValue(1)" class="w-12 h-12 rounded-xl bg-slate-800 border border-slate-700 hover:bg-slate-700 font-bold text-lg transition-all flex items-center justify-center">+</button>
+                            <span class="text-lg font-semibold text-slate-400">kg</span>
+                        </div>
+
+                        <button onclick="verifyEgyptAnswer()" class="btn-premium px-8 py-3 rounded-xl font-bold tracking-wider text-xs w-full max-w-xs mt-2">
+                            REVELAR CERRADURA
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function changeEgyptValue(amount) {
+            playSound('click');
+            egyptUserAnswer = Math.max(1, Math.min(EgyptMaxAns(), egyptUserAnswer + amount));
+            document.getElementById('egypt-val-display').innerText = egyptUserAnswer;
+        }
+
+        function EgyptMaxAns() { return 50; }
+
+        function verifyEgyptAnswer() {
+            // Cálculos del sistema de ecuaciones:
+            // Ojo (E) = 5
+            // 2P = S + E  =>  2P = S + 5  => S = 2P - 5
+            // P + 2S = 5E => P + 2(2P - 5) = 25 => 5P - 10 = 25 => 5P = 35 => P = 7
+            // Respuesta correcta: P = 7. (Escarabajo S = 9)
+            if (egyptUserAnswer === 7) {
+                completePuzzle(100);
+            } else {
+                showFeedbackModal(
+                    "❌ La balanza se desequilibra",
+                    "El peso indicado no coincide. Revisa las ecuaciones y el valor equivalente del Ojo de Horus (5 kg). ¡Inténtalo de nuevo!",
+                    "error",
+                    false
+                );
+            }
+        }
+
+
+        /* ==========================================
+           2. DESAFÍO FRANCIA: EL ROBO DEL LOUVRE
+           ========================================== */
+        let selectedSuspect = null;
+        function initFrancePuzzle(container) {
+            selectedSuspect = null;
+            container.innerHTML = `
+                <div class="flex flex-col gap-6 h-full justify-between">
+                    <div>
+                        <h4 class="text-sm text-slate-400 uppercase tracking-widest font-semibold mb-2">Misterio en el Museo del Louvre</h4>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Se ha sustraído una valiosa reliquia. Los detectives tienen tres sospechosos. <strong class="text-amber-400">Solo una persona está diciendo la verdad</strong>. ¿Puedes deducir con lógica impecable quién es el ladrón?
+                        </p>
+                    </div>
+
+                    <!-- Tarjetas de Sospechosos -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- Pierre -->
+                        <div id="card-pierre" onclick="selectSuspect('Pierre')" class="cursor-pointer border border-slate-800 bg-slate-900/40 p-4 rounded-xl flex flex-col items-center justify-between transition-all hover:bg-slate-900 hover:border-amber-500/20">
+                            <span class="text-4xl mb-2">👨‍🎨 Pierre</span>
+                            <blockquote class="text-[11px] italic text-slate-300 text-center mb-3">"Yo no me llevé la reliquia."</blockquote>
+                            <div class="bg-slate-950 py-1.5 px-3 rounded-full text-[10px] font-bold text-slate-400 border border-slate-800 uppercase tracking-wider" id="badge-pierre">ACUSAR</div>
+                        </div>
+
+                        <!-- Marie -->
+                        <div id="card-marie" onclick="selectSuspect('Marie')" class="cursor-pointer border border-slate-800 bg-slate-900/40 p-4 rounded-xl flex flex-col items-center justify-between transition-all hover:bg-slate-900 hover:border-amber-500/20">
+                            <span class="text-4xl mb-2">👩‍⚕️ Marie</span>
+                            <blockquote class="text-[11px] italic text-slate-300 text-center mb-3">"Pierre miente, él es quien se la llevó."</blockquote>
+                            <div class="bg-slate-950 py-1.5 px-3 rounded-full text-[10px] font-bold text-slate-400 border border-slate-800 uppercase tracking-wider" id="badge-marie">ACUSAR</div>
+                        </div>
+
+                        <!-- Jean -->
+                        <div id="card-jean" onclick="selectSuspect('Jean')" class="cursor-pointer border border-slate-800 bg-slate-900/40 p-4 rounded-xl flex flex-col items-center justify-between transition-all hover:bg-slate-900 hover:border-amber-500/20">
+                            <span class="text-4xl mb-2">🕵️‍♂️ Jean</span>
+                            <blockquote class="text-[11px] italic text-slate-300 text-center mb-3">"Yo no me llevé la reliquia."</blockquote>
+                            <div class="bg-slate-950 py-1.5 px-3 rounded-full text-[10px] font-bold text-slate-400 border border-slate-800 uppercase tracking-wider" id="badge-jean">ACUSAR</div>
+                        </div>
+                    </div>
+
+                    <!-- Botón de Envío -->
+                    <div class="flex flex-col items-center gap-4 mt-6">
+                        <div class="text-xs text-slate-400 text-center">
+                            *Pista lógica: Estudia qué pasa con las afirmaciones si cada uno de ellos es el ladrón.
+                        </div>
+                        <button onclick="verifyFranceAnswer()" class="btn-premium px-8 py-3 rounded-xl font-bold tracking-wider text-xs w-full max-w-xs mt-2">
+                            CONFIRMAR ACUSACIÓN
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function selectSuspect(name) {
+            playSound('click');
+            selectedSuspect = name;
+
+            // Resetear estilos visuales
+            const suspects = ['pierre', 'marie', 'jean'];
+            suspects.forEach(s => {
+                document.getElementById(`card-${s}`).className = "cursor-pointer border border-slate-800 bg-slate-900/40 p-4 rounded-xl flex flex-col items-center justify-between transition-all hover:bg-slate-900 hover:border-amber-500/20";
+                document.getElementById(`badge-${s}`).className = "bg-slate-950 py-1.5 px-3 rounded-full text-[10px] font-bold text-slate-400 border border-slate-800 uppercase tracking-wider";
+                document.getElementById(`badge-${s}`).innerText = "ACUSAR";
+            });
+
+            // Aplicar estilo al seleccionado
+            document.getElementById(`card-${name.toLowerCase()}`).className = "cursor-pointer border border-amber-500/50 bg-amber-950/20 p-4 rounded-xl flex flex-col items-center justify-between transition-all shadow-[0_0_15px_rgba(245,158,11,0.2)]";
+            document.getElementById(`badge-${name.toLowerCase()}`).className = "bg-amber-500 py-1.5 px-3 rounded-full text-[10px] font-bold text-slate-950 border border-amber-400 uppercase tracking-wider";
+            document.getElementById(`badge-${name.toLowerCase()}`).innerText = "SOSPECHOSO";
+        }
+
+        function verifyFranceAnswer() {
+            if (!selectedSuspect) {
+                playSound('fail');
+                showFeedbackModal(
+                    "🤔 Ningún sospechoso",
+                    "Debes seleccionar primero al sospechoso que consideres culpable dando clic en su tarjeta.",
+                    "error",
+                    false
+                );
+                return;
+            }
+
+            // Lógica de Solución:
+            // Si el Ladrón es Pierre:
+            // Pierre dice: "Yo no robé" -> Mentira (False)
+            // Marie dice: "Pierre miente, él robó" -> Verdad (True)
+            // Jean dice: "Yo no robé" -> Verdad (True)
+            // Dos verdades. Incorrecto.
+            //
+            // Si el Ladrón es Marie:
+            // Pierre dice: "Yo no robé" -> Verdad (True)
+            // Marie dice: "Pierre robó" -> Mentira (False)
+            // Jean dice: "Yo no robé" -> Verdad (True)
+            // Dos verdades. Incorrecto.
+            //
+            // Si el Ladrón es Jean:
+            // Pierre dice: "Yo no robé" -> Verdad (True)
+            // Marie dice: "Pierre robó" -> Mentira (False)
+            // Jean dice: "Yo no robé" -> Mentira (False)
+            // Exactamente una verdad (Pierre). ¡Es correcto!
+            if (selectedSuspect === "Jean") {
+                completePuzzle(150);
+            } else {
+                showFeedbackModal(
+                    "❌ Detective Equivocado",
+                    "La declaración y los escenarios de verdad/mentira no encajan con este culpable. Revisa la lógica concienzudamente.",
+                    "error",
+                    false
+                );
+            }
+        }
+
+
+        /* ==========================================
+           3. DESAFÍO INDIA: EL CRUCE DEL RÍO YAMUNA
+           ========================================== */
+        let riverState = {
+            boat: 'left', // 'left' o 'right'
+            leftBank: ['tiger', 'goat', 'flowers'],
+            rightBank: [],
+            boatCargo: null // Máximo un objeto
+        };
+
+        function initIndiaPuzzle(container) {
+            riverState = {
+                boat: 'left',
+                leftBank: ['tiger', 'goat', 'flowers'],
+                rightBank: [],
+                boatCargo: null
+            };
+            renderIndiaGame(container);
+        }
+
+        function renderIndiaGame(container) {
+            container.innerHTML = `
+                <div class="flex flex-col gap-4 h-full justify-between">
+                    <div>
+                        <h4 class="text-sm text-slate-400 uppercase tracking-widest font-semibold mb-1">El Desafío del Río Yamuna</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Ayuda al comerciante a trasladar de forma segura un <strong class="text-amber-400">Tigre (🐯)</strong>, una <strong class="text-amber-400">Cabra (🐐)</strong> y un <strong class="text-amber-400">Ramo de Flores (💐)</strong> a la orilla opuesta. 
+                        </p>
+                        <p class="text-[11px] text-amber-500 mt-1">
+                            *Peligro: El tigre comerá a la cabra, o la cabra comerá a las flores si se quedan a solas sin el barquero.
+                        </p>
+                    </div>
+
+                    <!-- Representación Visual del Río -->
+                    <div class="relative w-full aspect-[21/9] bg-sky-950/30 border border-slate-800 rounded-2xl overflow-hidden flex justify-between items-center p-3">
+                        <!-- Orilla Izquierda -->
+                        <div class="w-1/4 h-full bg-emerald-950/40 rounded-xl p-2 border border-emerald-900/30 flex flex-col justify-between items-center relative z-10">
+                            <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-wider mb-2">Orilla Inicial</span>
+                            <div class="flex flex-wrap gap-2 justify-center" id="india-left-bank">
+                                <!-- Elementos inyectados por JS -->
+                            </div>
+                            <div class="text-[10px] text-slate-500 mt-2">Lado Izquierdo</div>
+                        </div>
+
+                        <!-- El Río y el Bote -->
+                        <div class="flex-grow h-full relative flex items-center justify-center">
+                            <!-- Líneas de agua decorativas -->
+                            <div class="absolute inset-x-0 h-1 border-t border-sky-400/10 top-1/4"></div>
+                            <div class="absolute inset-x-0 h-1 border-t border-sky-400/10 top-2/4"></div>
+                            <div class="absolute inset-x-0 h-1 border-t border-sky-400/10 top-3/4"></div>
+
+                            <!-- Barco Flotante -->
+                            <div id="india-boat" class="absolute transition-all duration-700 ease-in-out cursor-pointer flex flex-col items-center justify-center" style="width: 110px;">
+                                <div class="bg-amber-900 text-amber-100 border border-amber-800 py-2 px-3 rounded-t-xl text-center shadow-lg w-full">
+                                    <div class="text-[10px] font-bold text-amber-400 flex justify-center gap-1">
+                                        <span>👨‍✈️</span> <span id="india-cargo-display">Vacio</span>
+                                    </div>
+                                </div>
+                                <div class="w-full h-4 bg-amber-950 rounded-b-full border-t border-amber-800"></div>
+                            </div>
+                        </div>
+
+                        <!-- Orilla Derecha -->
+                        <div class="w-1/4 h-full bg-emerald-950/40 rounded-xl p-2 border border-emerald-900/30 flex flex-col justify-between items-center relative z-10">
+                            <span class="text-[10px] font-bold text-emerald-400 uppercase tracking-wider mb-2">Orilla Destino</span>
+                            <div class="flex flex-wrap gap-2 justify-center" id="india-right-bank">
+                                <!-- Elementos inyectados por JS -->
+                            </div>
+                            <div class="text-[10px] text-slate-500 mt-2">Lado Derecho</div>
+                        </div>
+                    </div>
+
+                    <!-- Botones de Acción -->
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center mt-3">
+                        <button onclick="crossRiver()" class="btn-premium px-8 py-3 rounded-xl font-bold tracking-wider text-xs flex-grow sm:flex-grow-0">
+                            ⛵ CRUZAR EL RÍO
+                        </button>
+                        <button onclick="resetIndia()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold px-6 py-3 rounded-xl text-xs transition-all border border-slate-700">
+                            🔄 Reiniciar Río
+                        </button>
+                    </div>
+                </div>
+            `;
+            updateIndiaVisuals();
+        }
+
+        function updateIndiaVisuals() {
+            // Renderizar Orilla Izquierda
+            const leftContainer = document.getElementById('india-left-bank');
+            leftContainer.innerHTML = '';
+            riverState.leftBank.forEach(item => {
+                const btn = createIndiaItemButton(item, 'left');
+                leftContainer.appendChild(btn);
+            });
+
+            // Renderizar Orilla Derecha
+            const rightContainer = document.getElementById('india-right-bank');
+            rightContainer.innerHTML = '';
+            riverState.rightBank.forEach(item => {
+                const btn = createIndiaItemButton(item, 'right');
+                rightContainer.appendChild(btn);
+            });
+
+            // Renderizar Barco y Carga
+            const boatElement = document.getElementById('india-boat');
+            const cargoDisplay = document.getElementById('india-cargo-display');
+
+            if (riverState.boat === 'left') {
+                boatElement.style.left = '10%';
+            } else {
+                boatElement.style.left = 'calc(90% - 110px)';
+            }
+
+            if (riverState.boatCargo) {
+                cargoDisplay.innerHTML = `${getIndiaEmoji(riverState.boatCargo)} ${getIndiaName(riverState.boatCargo)}`;
+                boatElement.onclick = () => unloadBoat();
+            } else {
+                cargoDisplay.innerHTML = `Vacio`;
+                boatElement.onclick = null;
+            }
+        }
+
+        function createIndiaItemButton(item, bank) {
+            const btn = document.createElement('button');
+            btn.className = "flex flex-col items-center justify-center p-2 rounded-lg bg-slate-900 hover:bg-slate-800 border border-slate-800 transition-all transform hover:scale-105";
+            btn.innerHTML = `
+                <span class="text-2xl">${getIndiaEmoji(item)}</span>
+                <span class="text-[9px] font-semibold text-slate-400 mt-1">${getIndiaName(item)}</span>
+            `;
+            btn.onclick = () => {
+                // Solo interactúa si la barca está en el mismo banco
+                if (riverState.boat === bank) {
+                    loadBoat(item, bank);
+                } else {
+                    playSound('fail');
+                }
+            };
+            return btn;
+        }
+
+        function getIndiaEmoji(item) {
+            if (item === 'tiger') return '🐯';
+            if (item === 'goat') return '🐐';
+            if (item === 'flowers') return '💐';
+            return '';
+        }
+
+        function getIndiaName(item) {
+            if (item === 'tiger') return 'Tigre';
+            if (item === 'goat') return 'Cabra';
+            if (item === 'flowers') return 'Flores';
+            return '';
+        }
+
+        function loadBoat(item, bank) {
+            playSound('click');
+            if (riverState.boatCargo) {
+                // Si ya hay algo cargado, lo devolvemos a la orilla antes de montar el nuevo
+                const currentCargo = riverState.boatCargo;
+                riverState.boatCargo = null;
+                if (bank === 'left') {
+                    riverState.leftBank.push(currentCargo);
+                } else {
+                    riverState.rightBank.push(currentCargo);
+                }
+            }
+
+            // Cargar nuevo
+            riverState.boatCargo = item;
+            if (bank === 'left') {
+                riverState.leftBank = riverState.leftBank.filter(i => i !== item);
+            } else {
+                riverState.rightBank = riverState.rightBank.filter(i => i !== item);
+            }
+            updateIndiaVisuals();
+        }
+
+        function unloadBoat() {
+            playSound('click');
+            if (!riverState.boatCargo) return;
+
+            const item = riverState.boatCargo;
+            riverState.boatCargo = null;
+
+            if (riverState.boat === 'left') {
+                riverState.leftBank.push(item);
+            } else {
+                riverState.rightBank.push(item);
+            }
+            updateIndiaVisuals();
+        }
+
+        function crossRiver() {
+            playSound('click');
+            // Mover barco
+            riverState.boat = riverState.boat === 'left' ? 'right' : 'left';
+            updateIndiaVisuals();
+
+            // Evaluar reglas tras la transición de 700ms
+            setTimeout(() => {
+                checkRiverRules();
+            }, 750);
+        }
+
+        function checkRiverRules() {
+            // El peligro ocurre en el banco que el barquero ACABA DE ABANDONAR (la barca está en la orilla contraria)
+            const checkBank = riverState.boat === 'left' ? riverState.rightBank : riverState.leftBank;
+
+            const hasTiger = checkBank.includes('tiger');
+            const hasGoat = checkBank.includes('goat');
+            const hasFlowers = checkBank.includes('flowers');
+
+            if (hasTiger && hasGoat) {
+                // Tigre come Cabra
+                playSound('fail');
+                showFeedbackModal(
+                    "🐯 ¡El tigre atacó!",
+                    "Has dejado solos al tigre y la cabra en la orilla desatendida. ¡El tigre se comió a la cabra!",
+                    "error",
+                    false,
+                    () => resetIndia()
+                );
+            } else if (hasGoat && hasFlowers) {
+                // Cabra come Flores
+                playSound('fail');
+                showFeedbackModal(
+                    "🐐 ¡La cabra devoró las flores!",
+                    "La cabra y las flores de caléndula se quedaron solas en la orilla. ¡No queda ni un pétalo!",
+                    "error",
+                    false,
+                    () => resetIndia()
+                );
+            } else {
+                // Validar si ganamos (todo en la orilla derecha)
+                if (riverState.rightBank.length === 3) {
+                    completePuzzle(200);
+                }
+            }
+        }
+
+        function resetIndia() {
+            playSound('click');
+            const container = document.getElementById('puzzle-workspace');
+            initIndiaPuzzle(container);
+        }
+
+
+        /* ==========================================
+           4. DESAFÍO JAPÓN: EL CUADRADO MÁGICO DE TOKIO
+           ========================================== */
+        // El cuadrado clásico sumatorio:
+        // [4, 9, 2] = 15
+        // [3, 5, 7] = 15
+        // [8, 1, 6] = 15
+        // Bloquearemos ciertas celdas para que las completen
+        let japanGrid = [
+            [4, 0, 2],
+            [0, 5, 0],
+            [8, 0, 6]
+        ];
+
+        function initJapanPuzzle(container) {
+            japanGrid = [
+                [4, 0, 2],
+                [0, 5, 0],
+                [8, 0, 6]
+            ];
+            renderJapanGame(container);
+        }
+
+        function renderJapanGame(container) {
+            container.innerHTML = `
+                <div class="flex flex-col gap-6 h-full justify-between">
+                    <div>
+                        <h4 class="text-sm text-slate-400 uppercase tracking-widest font-semibold mb-2">Cuadrado Mágico Zen</h4>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Los monjes del templo de Kioto buscan el equilibrio absoluto. Rellena los espacios vacíos del cuadrado con números del <strong class="text-amber-400">1 al 9</strong> (sin repetir ninguno en la rejilla) para que <strong class="text-amber-400">cada fila, cada columna y ambas diagonales sumen exactamente 15</strong>.
+                        </p>
+                    </div>
+
+                    <!-- El Cuadrado 3x3 -->
+                    <div class="flex justify-center items-center my-4">
+                        <div class="grid grid-cols-3 gap-3 bg-slate-900 p-4 rounded-2xl border border-slate-800" style="max-width: 280px; width: 100%;">
+                            ${generateJapanGridHTML()}
+                        </div>
+                    </div>
+
+                    <!-- Botón de Verificación -->
+                    <div class="flex flex-col items-center gap-4 mt-4">
+                        <div class="text-[11px] text-slate-400 text-center">
+                            *Pista: Haz clic en las celdas marcadas con el borde dorado <span class="border border-amber-500/50 px-1 rounded text-amber-400">?</span> para rotar sus valores del 1 al 9.
+                        </div>
+                        <button onclick="verifyJapanAnswer()" class="btn-premium px-8 py-3 rounded-xl font-bold tracking-wider text-xs w-full max-w-xs mt-2">
+                            VERIFICAR EQUILIBRIO
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function generateJapanGridHTML() {
+            let html = '';
+            for (let r = 0; r < 3; r++) {
+                for (let c = 0; c < 3; c++) {
+                    const value = japanGrid[r][c];
+                    if (isJapanCellLocked(r, c)) {
+                        // Celda fija bloqueada
+                        html += `
+                            <div class="w-16 h-16 rounded-xl bg-slate-950 flex items-center justify-center text-xl font-black text-slate-500 border border-slate-800">
+                                ${value}
+                            </div>
+                        `;
+                    } else {
+                        // Celda modificable
+                        const displayVal = value === 0 ? '?' : value;
+                        html += `
+                            <button onclick="cycleJapanCell(${r}, ${c})" class="w-16 h-16 rounded-xl bg-amber-950/20 border-2 border-dashed border-amber-500/40 hover:border-amber-400 text-xl font-black text-amber-400 transition-all flex items-center justify-center">
+                                ${displayVal}
+                            </button>
+                        `;
+                    }
+                }
+            }
+            return html;
+        }
+
+        function isJapanCellLocked(r, c) {
+            // Celdas fijas
+            if (r === 0 && c === 0) return true;
+            if (r === 0 && c === 2) return true;
+            if (r === 1 && c === 1) return true;
+            if (r === 2 && c === 0) return true;
+            if (r === 2 && c === 2) return true;
+            return false;
+        }
+
+        function cycleJapanCell(r, c) {
+            playSound('click');
+            let current = japanGrid[r][c];
+            current = (current + 1) > 9 ? 1 : current + 1;
+            japanGrid[r][c] = current;
+            
+            // Re-renderizar rejilla
+            const container = document.getElementById('puzzle-workspace');
+            renderJapanGame(container);
+        }
+
+        function verifyJapanAnswer() {
+            // Verificar si contiene números del 1 al 9 únicos
+            const flat = japanGrid.flat();
+            if (flat.includes(0)) {
+                playSound('fail');
+                showFeedbackModal(
+                    "⚠️ Matriz Incompleta",
+                    "Aún quedan espacios vacíos por rellenar en el cuadrado mágico.",
+                    "error",
+                    false
+                );
+                return;
+            }
+
+            const unique = [...new Set(flat)];
+            if (unique.length !== 9) {
+                playSound('fail');
+                showFeedbackModal(
+                    "❌ Números Repetidos",
+                    "El cuadrado mágico zen requiere usar valores únicos del 1 al 9. Has repetido algunos valores en las casillas cambiantes.",
+                    "error",
+                    false
+                );
+                return;
+            }
+
+            // Verificar Suma de filas (deben dar 15)
+            const r0 = japanGrid[0][0] + japanGrid[0][1] + japanGrid[0][2];
+            const r1 = japanGrid[1][0] + japanGrid[1][1] + japanGrid[1][2];
+            const r2 = japanGrid[2][0] + japanGrid[2][1] + japanGrid[2][2];
+
+            // Columnas
+            const c0 = japanGrid[0][0] + japanGrid[1][0] + japanGrid[2][0];
+            const c1 = japanGrid[0][1] + japanGrid[1][1] + japanGrid[2][1];
+            const c2 = japanGrid[0][2] + japanGrid[1][2] + japanGrid[2][2];
+
+            // Diagonales
+            const d0 = japanGrid[0][0] + japanGrid[1][1] + japanGrid[2][2];
+            const d1 = japanGrid[0][2] + japanGrid[1][1] + japanGrid[2][0];
+
+            if (r0 === 15 && r1 === 15 && r2 === 15 && c0 === 15 && c1 === 15 && c2 === 15 && d0 === 15 && d1 === 15) {
+                completePuzzle(250);
+            } else {
+                playSound('fail');
+                showFeedbackModal(
+                    "❌ Desequilibrio Energético",
+                    "Las sumas de todas las líneas no se encuentran alineadas a 15. Comprueba con atención los números interactivos.",
+                    "error",
+                    false
+                );
+            }
+        }
+
+
+        /* ==========================================
+           5. DESAFÍO PERÚ: EL KHIPU SECRETO
+           ========================================== */
+        let peruSecretCode = [];
+        let peruGuessHistory = [];
+        let peruCurrentGuess = [1, 1, 1];
+
+        function initPeruPuzzle(container) {
+            // Generar clave secreta aleatoria de 3 dígitos (del 1 al 6)
+            peruSecretCode = [];
+            for (let i = 0; i < 3; i++) {
+                peruSecretCode.push(Math.floor(Math.random() * 6) + 1);
+            }
+            peruGuessHistory = [];
+            peruCurrentGuess = [1, 1, 1];
+            renderPeruGame(container);
+        }
+
+        function renderPeruGame(container) {
+            container.innerHTML = `
+                <div class="flex flex-col gap-4 h-full justify-between">
+                    <div>
+                        <h4 class="text-sm text-slate-400 uppercase tracking-widest font-semibold mb-1">El Khipu de Machu Picchu</h4>
+                        <p class="text-xs text-slate-300 leading-relaxed">
+                            Los Incas codificaban datos e historias en sistemas de cuerdas llamadas Khipus. Descifra la clave de <strong class="text-amber-400">3 nudos secretos (números del 1 al 6)</strong> guiándote por las pistas de colores:
+                        </p>
+                        <div class="flex gap-4 mt-2 text-[10px] text-slate-400 justify-center">
+                            <span class="flex items-center gap-1">🟡 Nudos Amarillos: Número y posición exacta</span>
+                            <span class="flex items-center gap-1">⚪ Nudos Blancos: Número correcto, posición incorrecta</span>
+                        </div>
+                    </div>
+
+                    <!-- Panel de Historial de Intentos -->
+                    <div class="bg-slate-950/80 border border-slate-900 rounded-xl p-3 max-h-[140px] overflow-y-auto flex flex-col gap-1.5" id="peru-history">
+                        ${generatePeruHistoryHTML()}
+                    </div>
+
+                    <!-- Panel de Controles / Selección del Intento Actual -->
+                    <div class="bg-slate-900/40 border border-slate-800 p-4 rounded-xl flex flex-col items-center gap-3">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Tu Propuesto Actual</span>
+                        <div class="flex gap-4">
+                            ${generatePeruInputsHTML()}
+                        </div>
+                    </div>
+
+                    <!-- Botón de Envío -->
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center mt-2">
+                        <button onclick="submitPeruGuess()" class="btn-premium px-8 py-3 rounded-xl font-bold tracking-wider text-xs flex-grow sm:flex-grow-0">
+                            🧶 ATAR KHIPU
+                        </button>
+                        <button onclick="resetPeru()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 font-bold px-6 py-3 rounded-xl text-xs transition-all border border-slate-700">
+                            🔄 Nueva Clave
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function generatePeruHistoryHTML() {
+            if (peruGuessHistory.length === 0) {
+                return `<p class="text-center text-slate-600 text-xs py-4">No se han registrado nudos todavía. ¡Haz tu primer intento!</p>`;
+            }
+
+            let html = '';
+            peruGuessHistory.forEach((attempt, index) => {
+                html += `
+                    <div class="flex justify-between items-center bg-slate-900/50 px-3 py-1.5 rounded-lg border border-slate-850 text-xs">
+                        <span class="text-slate-500 font-bold">Intento #${index + 1}</span>
+                        <div class="flex gap-2">
+                            ${attempt.guess.map(val => `<span class="bg-slate-950 px-2.5 py-0.5 rounded border border-slate-800 text-amber-500 font-bold">${val}</span>`).join('')}
+                        </div>
+                        <div class="flex gap-2">
+                            <span class="flex items-center gap-0.5 text-amber-400 font-bold">🟡 ${attempt.yellows}</span>
+                            <span class="flex items-center gap-0.5 text-slate-100 font-bold">⚪ ${attempt.whites}</span>
+                        </div>
+                    </div>
+                `;
+            });
+            return html;
+        }
+
+        function generatePeruInputsHTML() {
+            let html = '';
+            for (let i = 0; i < 3; i++) {
+                html += `
+                    <div class="flex flex-col items-center gap-1.5">
+                        <button onclick="changePeruDigit(${i}, 1)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold transition-all flex items-center justify-center">▲</button>
+                        <div class="w-12 h-12 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-center text-lg font-black text-amber-400">
+                            ${peruCurrentGuess[i]}
+                        </div>
+                        <button onclick="changePeruDigit(${i}, -1)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-bold transition-all flex items-center justify-center">▼</button>
+                    </div>
+                `;
+            }
+            return html;
+        }
+
+        function changePeruDigit(index, val) {
+            playSound('click');
+            let current = peruCurrentGuess[index];
+            current = Math.max(1, Math.min(6, current + val));
+            peruCurrentGuess[index] = current;
+
+            // Re-renderizar
+            const container = document.getElementById('puzzle-workspace');
+            renderPeruGame(container);
+        }
+
+        function submitPeruGuess() {
+            playSound('click');
+            
+            // Evaluar nudos (Mastermind 3 dígitos, rango 1-6)
+            let secretTemp = [...peruSecretCode];
+            let guessTemp = [...peruCurrentGuess];
+            let yellows = 0;
+            let whites = 0;
+
+            // Buscar exactos (Yellows)
+            for (let i = 0; i < 3; i++) {
+                if (guessTemp[i] === secretTemp[i]) {
+                    yellows++;
+                    secretTemp[i] = null;
+                    guessTemp[i] = null;
+                }
+            }
+
+            // Buscar aproximados (Whites)
+            for (let i = 0; i < 3; i++) {
+                if (guessTemp[i] !== null) {
+                    const idx = secretTemp.indexOf(guessTemp[i]);
+                    if (idx !== -1) {
+                        whites++;
+                        secretTemp[idx] = null;
+                    }
+                }
+            }
+
+            // Almacenar historial
+            peruGuessHistory.push({
+                guess: [...peruCurrentGuess],
+                yellows: yellows,
+                whites: whites
+            });
+
+            // Re-render
+            const container = document.getElementById('puzzle-workspace');
+            renderPeruGame(container);
+
+            // Validar victoria
+            if (yellows === 3) {
+                completePuzzle(300);
+            } else if (peruGuessHistory.length >= 8) {
+                // Límite de intentos superado
+                playSound('fail');
+                showFeedbackModal(
+                    "😢 Khipu Enredado",
+                    "Has alcanzado el límite máximo de intentos (8). Se generará un nuevo código secreto para este templo inca.",
+                    "error",
+                    false,
+                    () => resetPeru()
+                );
+            }
+        }
+
+        function resetPeru() {
+            playSound('click');
+            const container = document.getElementById('puzzle-workspace');
+            initPeruPuzzle(container);
+        }
+
+
+        /* ==========================================
+           6. TEMPLO DE GEMINI AI: ISLA DE LA SABIDURÍA
+           ========================================== */
+        const systemPrompt = "Eres el 'Oráculo de Gemini', un sabio maestro cósmico de matemáticas y acertijos lógicos. Tu objetivo es generar desafíos lúdicos, divertidos, desafiantes y matemáticamente precisos en idioma español. El formato de salida debe ser exactamente el JSON estructurado solicitado, con un acertijo que tenga sentido lógico, 3 opciones de respuesta razonables donde solo UNA sea correcta, y una explicación educativa detallada paso a paso.";
+
+        // Realiza llamadas a Gemini usando retroceso exponencial en caso de fallo
+        async function callGemini(prompt, systemInstruction = "") {
+            const apiKey = "";
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            const payload = {
+                contents: [{ parts: [{ text: prompt }] }],
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            title: { type: "STRING" },
+                            question: { type: "STRING" },
+                            options: {
+                                type: "ARRAY",
+                                items: { type: "STRING" }
+                            },
+                            correctIndex: { type: "INTEGER" },
+                            explanation: { type: "STRING" }
+                        },
+                        required: ["title", "question", "options", "correctIndex", "explanation"]
+                    }
+                }
+            };
+
+            if (systemInstruction) {
+                payload.systemInstruction = { parts: [{ text: systemInstruction }] };
+            }
+
+            let delay = 1000;
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    const result = await response.json();
+                    const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                    if (!text) throw new Error("Empty response from Gemini");
+                    return JSON.parse(text);
+                } catch (error) {
+                    if (i === 4) throw error;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        // Asistente conversacional interactivo para pistas dinámicas
+        async function askGeminiAssistant(history, userQuestion) {
+            const apiKey = "";
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash-preview-09-2025:generateContent?key=${apiKey}`;
+            
+            const puzzleContext = `El usuario está tratando de resolver el acertijo que generamos:
+Título del acertijo: "${activeAIPuzzle.title}"
+Pregunta: "${activeAIPuzzle.question}"
+Opciones disponibles: ${activeAIPuzzle.options.join(', ')}
+Índice de la respuesta correcta: ${activeAIPuzzle.correctIndex} (Opción correcta: ${activeAIPuzzle.options[activeAIPuzzle.correctIndex]})
+Explicación teórica de la solución: "${activeAIPuzzle.explanation}"
+
+Historial de conversación actual:
+${history.map(h => `${h.role === 'user' ? 'Usuario' : 'Oráculo'}: ${h.text}`).join('\n')}
+
+Por favor, actúa como el sabio 'Oráculo de Gemini'. Tu tarea es guiar al usuario mediante razonamiento mayéutico (hazle preguntas reflexivas o dale pistas sutiles). NO le digas directamente la respuesta bajo ninguna circunstancia, sino guíalo amigablemente. Responde en español de forma mística, amena y muy breve (máximo 3 líneas).`;
+
+            const payload = {
+                contents: [{ parts: [{ text: puzzleContext }] }]
+            };
+
+            let delay = 1000;
+            for (let i = 0; i < 5; i++) {
+                try {
+                    const response = await fetch(url, {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify(payload)
+                    });
+                    if (!response.ok) throw new Error(`HTTP error! status: ${response.status}`);
+                    const result = await response.json();
+                    const text = result.candidates?.[0]?.content?.parts?.[0]?.text;
+                    return text || "El Oráculo está meditando... Intenta consultar de nuevo.";
+                } catch (error) {
+                    if (i === 4) throw error;
+                    await new Promise(resolve => setTimeout(resolve, delay));
+                    delay *= 2;
+                }
+            }
+        }
+
+        // Inicialización de la mesa de configuración de IA
+        function initAIOraclePuzzle(container) {
+            if (activeAIPuzzle) {
+                renderActiveAIPuzzle(container);
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="flex flex-col gap-6 h-full justify-between page-fade">
+                    <div>
+                        <h4 class="text-sm text-slate-400 uppercase tracking-widest font-semibold mb-2">✨ El Oráculo Ancestral de Gemini AI</h4>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Has llegado al Templo del Conocimiento Eterno. Aquí, una inteligencia viviente del cosmos formulará acertijos lógicos y matemáticos únicos adaptados a tus gustos. Selecciona la configuración del misterio:
+                        </p>
+                    </div>
+
+                    <!-- Configuración -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-900/40 p-5 rounded-2xl border border-slate-800">
+                        <!-- Dificultad -->
+                        <div>
+                            <span class="text-xs font-bold text-amber-400 uppercase tracking-wider block mb-3">Nivel de Dificultad</span>
+                            <div class="flex flex-col gap-2">
+                                ${['Fácil', 'Medio', 'Difícil'].map(diff => {
+                                    let points = diff === 'Fácil' ? 100 : diff === 'Medio' ? 200 : 350;
+                                    let activeClass = aiDifficulty === diff ? 'border-amber-500 bg-amber-950/30 text-amber-300 shadow-[0_0_10px_rgba(245,158,11,0.2)]' : 'border-slate-800 bg-slate-950 text-slate-400';
+                                    return `
+                                        <button onclick="setAIDifficulty('${diff}')" class="flex justify-between items-center px-4 py-2.5 rounded-xl border font-semibold text-xs transition-all hover:border-amber-500/50 ${activeClass}">
+                                            <span>${diff}</span>
+                                            <span class="text-[10px] text-amber-500/80 font-bold">+${points} Puntos</span>
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+
+                        <!-- Temática -->
+                        <div>
+                            <span class="text-xs font-bold text-amber-400 uppercase tracking-wider block mb-3">Temática del Misterio</span>
+                            <div class="grid grid-cols-1 gap-2">
+                                ${[
+                                    { id: 'Piratas y Tesoros', label: '🏴‍☠️ Aritmética de Piratas' },
+                                    { id: 'Misterios del Cosmos', label: '🚀 Misterios del Cosmos' },
+                                    { id: 'Templo de los Números', label: '🔢 El Templo de los Números' },
+                                    { id: 'Paradojas del Tiempo', label: '⏳ Paradojas del Tiempo' },
+                                    { id: 'Ciudad de los Autómatas', label: '🤖 Ciudad de los Autómatas' }
+                                ].map(theme => {
+                                    let activeClass = aiTheme === theme.id ? 'border-amber-500 bg-amber-950/30 text-amber-300 shadow-[0_0_10px_rgba(245,158,11,0.2)]' : 'border-slate-800 bg-slate-950 text-slate-400';
+                                    return `
+                                        <button onclick="setAITheme('${theme.id}')" class="px-4 py-2.5 rounded-xl border font-semibold text-xs text-left transition-all hover:border-amber-500/50 ${activeClass}">
+                                            ${theme.label}
+                                        </button>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Botón de Invocación -->
+                    <div class="flex flex-col items-center gap-3 mt-4">
+                        <button onclick="invokeAIPuzzle()" class="btn-premium px-10 py-4 rounded-xl font-bold tracking-wider text-xs w-full max-w-sm shadow-xl">
+                            ✨ INVOCAR ACERTIJO DE IA
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function setAIDifficulty(diff) {
+            playSound('click');
+            aiDifficulty = diff;
+            const container = document.getElementById('puzzle-workspace');
+            initAIOraclePuzzle(container);
+        }
+
+        function setAITheme(theme) {
+            playSound('click');
+            aiTheme = theme;
+            const container = document.getElementById('puzzle-workspace');
+            initAIOraclePuzzle(container);
+        }
+
+        // Llamada interactiva para invocar el puzzle a través del oráculo estelar
+        async function invokeAIPuzzle() {
+            playSound('click');
+            const container = document.getElementById('puzzle-workspace');
+            
+            // Renderizar la hermosa pantalla de carga interestelar
+            container.innerHTML = `
+                <div class="flex flex-col items-center justify-center py-16 text-center page-fade">
+                    <div class="relative w-24 h-24 mb-6">
+                        <div class="absolute inset-0 rounded-full border-4 border-t-amber-500 border-r-transparent border-b-amber-500 border-l-transparent animate-spin"></div>
+                        <div class="absolute inset-2 rounded-full border-4 border-t-emerald-500 border-r-transparent border-b-emerald-500 border-l-transparent animate-spin" style="animation-direction: reverse; animation-duration: 1.5s;"></div>
+                        <div class="absolute inset-4 rounded-full border-4 border-dashed border-slate-800 flex items-center justify-center text-3xl">✨</div>
+                    </div>
+                    <h4 class="serif-title text-xl font-bold text-amber-400 mb-2" id="ai-loading-title">Consultando el Oráculo Ancestral</h4>
+                    <p class="text-sm text-slate-400 max-w-xs leading-relaxed" id="ai-loading-subtitle">Estableciendo conexión neuronal con la constelación de Gemini...</p>
+                </div>
+            `;
+
+            // Intervalo animado para los textos de carga mística
+            const phrases = [
+                { title: "Sintonizando Frecuencias Astrales", sub: "Calculando matrices y vectores cuánticos de razonamiento..." },
+                { title: "Tejiendo la Trama de la Lógica", sub: "Asegurando coherencia matemática y paradojas del espacio-tiempo..." },
+                { title: "Esculpiendo el Misterio", sub: "Diseñando opciones simétricas y distractores cognitivos..." },
+                { title: "Revelando el Portal de la Sabiduría", sub: "La respuesta secreta se está manifestando en la red estelar de Gemini..." }
+            ];
+            let phraseIndex = 0;
+            const phraseInterval = setInterval(() => {
+                const titleEl = document.getElementById('ai-loading-title');
+                const subEl = document.getElementById('ai-loading-subtitle');
+                if (titleEl && subEl) {
+                    titleEl.innerText = phrases[phraseIndex].title;
+                    subEl.innerText = phrases[phraseIndex].sub;
+                    phraseIndex = (phraseIndex + 1) % phrases.length;
+                }
+            }, 3000);
+
+            // Armar el prompt para Gemini
+            const prompt = `Genera un acertijo de razonamiento lógico/matemático original en español.
+Dificultad seleccionada: ${aiDifficulty} (Fácil es nivel escolar básico, Medio requiere razonamiento intuitivo fluido, Difícil es un reto analítico serio para adultos).
+Temática seleccionada: ${aiTheme}.
+Asegúrate de que la solución sea completamente lógica y sin ambigüedades. Las opciones de respuesta deben ser tres opciones cortas (pueden ser strings cortos o números), de las cuales solo una corresponde al índice correcto (0, 1, o 2).`;
+
+            try {
+                const result = await callGemini(prompt, systemPrompt);
+                clearInterval(phraseInterval);
+                activeAIPuzzle = result;
+                selectedAIOption = null;
+                aiChatHistory = [];
+                renderActiveAIPuzzle(container);
+            } catch (error) {
+                clearInterval(phraseInterval);
+                console.error("Gemini API Error:", error);
+                showFeedbackModal(
+                    "🌀 Interferencia en el Portal",
+                    "No pudimos invocar la respuesta del Oráculo estelar debido a una interferencia cuántica (error de red). Intenta invocar el portal de nuevo.",
+                    "error",
+                    false,
+                    () => initAIOraclePuzzle(container)
+                );
+            }
+        }
+
+        // Renderiza el espacio de trabajo con el acertijo de IA activo y el asistente conversacional
+        function renderActiveAIPuzzle(container) {
+            container.innerHTML = `
+                <div class="flex flex-col gap-6 h-full justify-between page-fade">
+                    <!-- Cabecera del Acertijo -->
+                    <div>
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="text-xs font-bold text-amber-500 uppercase tracking-widest">✨ Acertijo de Gemini (${aiDifficulty})</span>
+                            <span class="text-xs bg-slate-900 border border-slate-800 text-slate-400 px-2 py-0.5 rounded-full">${aiTheme}</span>
+                        </div>
+                        <h3 class="serif-title text-xl font-bold text-slate-100 mb-3">${activeAIPuzzle.title}</h3>
+                        <p class="text-sm text-slate-300 leading-relaxed bg-slate-900/30 p-4 rounded-xl border border-slate-800/40 shadow-inner">
+                            ${activeAIPuzzle.question}
+                        </p>
+                    </div>
+
+                    <!-- Opciones de Respuesta -->
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                        ${activeAIPuzzle.options.map((opt, idx) => {
+                            let letter = idx === 0 ? 'A' : idx === 1 ? 'B' : 'C';
+                            let isSelected = selectedAIOption === idx;
+                            let styleClass = isSelected 
+                                ? 'border-amber-500 bg-amber-950/20 text-amber-300 shadow-[0_0_15px_rgba(245,158,11,0.25)]' 
+                                : 'border-slate-800 bg-slate-950/40 hover:bg-slate-900 text-slate-300';
+                            return `
+                                <button onclick="selectAIOption(${idx})" class="flex flex-col items-start p-4 rounded-xl border text-left transition-all group hover:border-amber-500/40 ${styleClass}">
+                                    <span class="text-[10px] font-bold text-slate-500 mb-1 group-hover:text-amber-500/80">OPCIÓN ${letter}</span>
+                                    <span class="text-xs font-semibold leading-relaxed">${opt}</span>
+                                </button>
+                            `;
+                        }).join('')}
+                    </div>
+
+                    <!-- Botones Principales -->
+                    <div class="flex flex-col sm:flex-row gap-3 justify-center items-center">
+                        <button onclick="verifyAIAnswer()" class="btn-premium px-8 py-3.5 rounded-xl font-bold tracking-wider text-xs w-full sm:w-auto">
+                            ✨ VALIDAR RESPUESTA
+                        </button>
+                        <button onclick="resetAIPuzzleState()" class="bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 font-bold px-6 py-3.5 rounded-xl text-xs transition-all w-full sm:w-auto">
+                            🔄 Generar Nuevo Acertijo
+                        </button>
+                    </div>
+
+                    <!-- Línea Divisoria -->
+                    <hr class="border-slate-800 my-2">
+
+                    <!-- SECCIÓN CHAT: EL ORÁCULO INTELIGENTE -->
+                    <div class="flex flex-col gap-3">
+                        <div class="flex items-center gap-2">
+                            <span class="text-sm">💬</span>
+                            <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">¿Necesitas ayuda? Conversa con el Oráculo</span>
+                        </div>
+
+                        <!-- Historial de Conversación -->
+                        <div id="ai-chat-history-container" class="bg-slate-950/60 rounded-xl p-3 max-h-[160px] overflow-y-auto flex flex-col gap-2 border border-slate-900">
+                            ${generateAIChatHistoryHTML()}
+                        </div>
+
+                        <!-- Entrada de Chat -->
+                        <div class="flex gap-2">
+                            <input id="ai-chat-input" type="text" placeholder="Pídele una pista o pregúntale al Oráculo..." onkeydown="handleAIChatKey(event)" class="flex-grow bg-slate-950 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-slate-200 placeholder-slate-650 focus:outline-none focus:border-amber-500/60">
+                            <button onclick="sendAIChatMessage()" class="bg-amber-950/40 hover:bg-amber-900/50 border border-amber-900/30 hover:border-amber-500/50 text-amber-400 font-bold px-4 py-2.5 rounded-xl text-xs transition-all flex items-center gap-1">
+                                <span>Enviar</span><span>✨</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Mantener scroll del chat abajo
+            const chatHistory = document.getElementById('ai-chat-history-container');
+            if (chatHistory) {
+                chatHistory.scrollTop = chatHistory.scrollHeight;
+            }
+        }
+
+        function selectAIOption(idx) {
+            playSound('click');
+            selectedAIOption = idx;
+            const container = document.getElementById('puzzle-workspace');
+            renderActiveAIPuzzle(container);
+        }
+
+        function resetAIPuzzleState() {
+            playSound('click');
+            activeAIPuzzle = null;
+            selectedAIOption = null;
+            aiChatHistory = [];
+            const container = document.getElementById('puzzle-workspace');
+            initAIOraclePuzzle(container);
+        }
+
+        function verifyAIAnswer() {
+            if (selectedAIOption === null) {
+                playSound('fail');
+                showFeedbackModal(
+                    "🤔 Elige una Opción",
+                    "Debes seleccionar una de las tres opciones de respuesta antes de validar.",
+                    "error",
+                    false
+                );
+                return;
+            }
+
+            if (selectedAIOption === activeAIPuzzle.correctIndex) {
+                let points = aiDifficulty === 'Fácil' ? 100 : aiDifficulty === 'Medio' ? 200 : 350;
+                
+                // Marcar el Templo de Gemini como completado
+                const country = countries[5];
+                if (!country.completed) {
+                    country.completed = true;
+                    score += points;
+                    document.getElementById('global-score').innerText = score;
+                } else {
+                    // Si ya estaba completado, se premia con 50 puntos de entrenamiento por su destreza
+                    score += 50;
+                    document.getElementById('global-score').innerText = score;
+                }
+
+                playSound('success');
+                showFeedbackModal(
+                    "✨ ¡La Luz de la Verdad!",
+                    `¡Es correcto! El Oráculo asiente con orgullo.\n\nExplicación: ${activeAIPuzzle.explanation}\n\n${!country.completed ? '¡Has completado el Templo AI!' : '¡Excelente entrenamiento adicional! (+50 pts)'}`,
+                    "success",
+                    false,
+                    () => {
+                        // Dejamos que el usuario siga visualizando el acertijo resuelto o genere otro
+                    }
+                );
+            } else {
+                playSound('fail');
+                showFeedbackModal(
+                    "❌ Ecuación Disarmónica",
+                    "Esa respuesta no es correcta según los axiomas universales. Pídele ayuda al Oráculo mediante el chat o intenta razonar de nuevo.",
+                    "error",
+                    false
+                );
+            }
+        }
+
+        // Helpers de Conversación de Chat con IA
+        function generateAIChatHistoryHTML() {
+            if (aiChatHistory.length === 0) {
+                return `
+                    <div class="text-center text-slate-650 text-[10px] py-4 italic">
+                        El Oráculo espera en silencio meditativo... Hazle una consulta sobre el enigma.
+                    </div>
+                `;
+            }
+
+            return aiChatHistory.map(msg => {
+                if (msg.role === 'user') {
+                    return `
+                        <div class="self-end bg-slate-900 border border-slate-800/60 px-3 py-1.5 rounded-xl rounded-tr-none text-xs text-slate-300 max-w-[85%]">
+                            ${msg.text}
+                        </div>
+                    `;
+                } else {
+                    return `
+                        <div class="self-start bg-amber-950/20 border border-amber-900/30 px-3 py-1.5 rounded-xl rounded-tl-none text-xs text-amber-300 max-w-[85%] italic">
+                            <span class="font-bold text-amber-500 not-italic block text-[9px] uppercase tracking-wider mb-0.5">✨ Oráculo</span>
+                            ${msg.text}
+                        </div>
+                    `;
+                }
+            }).join('');
+        }
+
+        function handleAIChatKey(event) {
+            if (event.key === 'Enter') {
+                sendAIChatMessage();
+            }
+        }
+
+        async function sendAIChatMessage() {
+            const inputEl = document.getElementById('ai-chat-input');
+            if (!inputEl) return;
+            const text = inputEl.value.trim();
+            if (!text) return;
+
+            playSound('click');
+            
+            // Agregar al chat local inmediatamente
+            aiChatHistory.push({ role: 'user', text: text });
+            inputEl.value = '';
+
+            // Mostrar estado cargando del oráculo
+            aiChatHistory.push({ role: 'model', text: 'El Oráculo está meditando sobre tu consulta...' });
+            
+            const container = document.getElementById('puzzle-workspace');
+            renderActiveAIPuzzle(container);
+
+            try {
+                const response = await askGeminiAssistant(aiChatHistory, text);
+                aiChatHistory.pop(); // quitar mensaje temporal
+                aiChatHistory.push({ role: 'model', text: response });
+            } catch (error) {
+                console.error("Assistant error:", error);
+                aiChatHistory.pop();
+                aiChatHistory.push({ role: 'model', text: 'Disculpa viajero, el portal estelar está inestable y he perdido el hilo de tu consulta.' });
+            }
+
+            renderActiveAIPuzzle(container);
+        }
+    </script>
+
+</body>
+</html>
